@@ -13,7 +13,6 @@
 #' @return A modified list.
 #'
 #' @examples
-#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(
@@ -30,7 +29,6 @@
 #' )
 #'
 #' modify_list(x, val)
-#' }
 #'
 #' @export
 modify_list <- function(x, val, keep.null = FALSE) {

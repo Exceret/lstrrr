@@ -29,7 +29,6 @@ Convert character paths, usually returned by \code{\link[=list.files]{list.files
 to a nested list structure.
 }
 \examples{
-\donttest{
 paths <- c(
   "R/list-core.R",
   "R/viz-list.R",
@@ -39,6 +38,5 @@ paths <- c(
 )
 
 dir_listwise(paths)
-}
 
 }

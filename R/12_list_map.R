@@ -23,7 +23,6 @@
 #' replaced by the result of calling `.f` on that leaf.
 #'
 #' @examples
-#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(
@@ -32,20 +31,7 @@
 #'   )
 #' )
 #' x2 <- list_map(x, function(x) x - 2)
-#' # $a
-#' # [1] -1
-#' #
-#' # $b
-#' # $b$x
-#' # [1] -1
-#' #
-#' # $b$y
-#' # $b$y$i
-#' # [1] -1
-#' #
-#' # $b$y$j
-#' # [1] 0
-#' }
+#' x2
 #'
 #' @family lstrrr-purrrlike
 #' @export
@@ -68,9 +54,17 @@ list_map <- function(.x, .f, ..., .progress = FALSE) {
 #' @inheritParams list_map
 #' @param .y A nested list. Must have the same structure as `.x`.
 #'
+#' @return
+#' A base `list` (class `"list"`) mirroring the nested structure of `.x`.
+#' Names are taken from `.x`, or from `.y` when `.x` has no names. Each leaf
+#' holds the value returned by `.f` for the corresponding leaves of `.x` and
+#' `.y`, so the returned elements may have any class, including a data frame.
+#'
+#' If `.x` is itself a leaf rather than a list, the value returned by `.f` is
+#' returned directly.
+#'
 #' @family lstrrr-purrrlike
 #' @examples
-#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(
@@ -78,21 +72,8 @@ list_map <- function(.x, .f, ..., .progress = FALSE) {
 #'     y = list(i = 1, j = 2)
 #'   )
 #' )
-#' x2 <- list_map2(x, x, ~ {.x + .y})
-#' # $a
-#' # [1] 2
-#' #
-#' # $b
-#' # $b$x
-#' # [1] 2
-#' #
-#' # $b$y
-#' # $b$y$i
-#' # [1] 2
-#' #
-#' # $b$y$j
-#' # [1] 4
-#' }
+#' x2 <- list_map2(x, x, ~ .x + .y)
+#' x2
 #'
 #' @export
 list_map2 <- function(.x, .y, .f, ..., .progress = FALSE) {
@@ -114,8 +95,18 @@ list_map2 <- function(.x, .y, .f, ..., .progress = FALSE) {
 #'
 #' @inheritParams list_map
 #' @param .l A list of nested lists.
+#'
+#' @return
+#' A base `list` (class `"list"`) mirroring the structure of the nested lists
+#' in `.l`. Names come from the longest list in `.l`. Each leaf holds the value
+#' returned by `.f` when called with the corresponding leaves of every list in
+#' `.l`, in the order of the elements of `.l`, plus any arguments in `...`.
+#' The returned elements may therefore have any class.
+#'
+#' If the elements of `.l` are leaves rather than lists, the value returned by
+#' `.f` is returned directly.
+#'
 #' @examples
-#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(
@@ -123,22 +114,8 @@ list_map2 <- function(.x, .y, .f, ..., .progress = FALSE) {
 #'     y = list(i = 1, j = 2)
 #'   )
 #' )
-#' list_pmap(list(x,x,x), function(x,y,z) (x + y) *z)
-#' # $a
-#' # [1] 2
-#' #
-#' # $b
-#' # $b$x
-#' # [1] 2
-#' #
-#' # $b$y
-#' # $b$y$i
-#' # [1] 2
-#' #
-#' # $b$y$j
-#' # [1] 8
+#' list_pmap(list(x, x, x), \(x, y, z) (x + y) * z)
 #'
-#' }
 #' @family lstrrr-purrrlike
 #' @export
 list_pmap <- function(.l, .f, ..., .progress = FALSE) {
@@ -175,7 +152,6 @@ list_pmap <- function(.l, .f, ..., .progress = FALSE) {
 #' replaced by the result of calling `.f` on that leaf.
 #'
 #' @examples
-#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(
@@ -206,7 +182,6 @@ list_pmap <- function(.l, .f, ..., .progress = FALSE) {
 #' x2 <- list(a = data.frame(x = 1:3), b = list(c = 1))
 #' list_imap(x2, \(value, path) path, .name = "path")
 #'
-#' }
 #' @family lstrrr-purrrlike
 #' @export
 list_imap <- function(

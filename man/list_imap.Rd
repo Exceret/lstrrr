@@ -42,7 +42,6 @@ replaced by the result of calling \code{.f} on that leaf.
 Map over leaves with path (names)
 }
 \examples{
-\donttest{
 x <- list(
   a = 1,
   b = list(
@@ -73,7 +72,6 @@ list_imap(
 x2 <- list(a = data.frame(x = 1:3), b = list(c = 1))
 list_imap(x2, \(value, path) path, .name = "path")
 
-}
 }
 \seealso{
 Other lstrrr-purrrlike:

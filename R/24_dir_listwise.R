@@ -12,7 +12,6 @@
 #' @return A nested named list.
 #'
 #' @examples
-#' \donttest{
 #' paths <- c(
 #'   "R/list-core.R",
 #'   "R/viz-list.R",
@@ -22,7 +21,6 @@
 #' )
 #'
 #' dir_listwise(paths)
-#' }
 #'
 #' @export
 dir_listwise <- function(

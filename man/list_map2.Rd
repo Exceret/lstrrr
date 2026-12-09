@@ -27,11 +27,19 @@ or use a list to customize the progress bar (see \code{?cli::cli_progress_bar}
 and https://cli.r-lib.org/articles/progress-advanced.html#cli_progress_bar
 for details).}
 }
+\value{
+A base \code{list} (class \code{"list"}) mirroring the nested structure of \code{.x}.
+Names are taken from \code{.x}, or from \code{.y} when \code{.x} has no names. Each leaf
+holds the value returned by \code{.f} for the corresponding leaves of \code{.x} and
+\code{.y}, so the returned elements may have any class, including a data frame.
+
+If \code{.x} is itself a leaf rather than a list, the value returned by \code{.f} is
+returned directly.
+}
 \description{
 Map over leaves of two nested lists
 }
 \examples{
-\donttest{
 x <- list(
   a = 1,
   b = list(
@@ -39,21 +47,8 @@ x <- list(
     y = list(i = 1, j = 2)
   )
 )
-x2 <- list_map2(x, x, ~ {.x + .y})
-# $a
-# [1] 2
-#
-# $b
-# $b$x
-# [1] 2
-#
-# $b$y
-# $b$y$i
-# [1] 2
-#
-# $b$y$j
-# [1] 4
-}
+x2 <- list_map2(x, x, ~ .x + .y)
+x2
 
 }
 \seealso{

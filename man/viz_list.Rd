@@ -63,7 +63,7 @@ Creates a tree-style visualization of the structure of a nested list using
 ggplot2.
 }
 \examples{
-\dontrun{
+\donttest{
 x <- list(
   a = 1,
   b = list(

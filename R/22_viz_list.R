@@ -139,7 +139,7 @@
 #' * a y-axis labelled by list depth.
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' x <- list(
 #'   a = 1,
 #'   b = list(

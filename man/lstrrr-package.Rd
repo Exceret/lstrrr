@@ -6,7 +6,9 @@
 \alias{lstrrr}
 \title{lstrrr}
 \description{
-Functional Tools for Working with Complex and Deeply Nested 'R' Lists
+Provides functional programming utilities for working with
+deeply nested R lists, including recursive mapping and walking, conditional
+modification, path-based accessors, and structure visualization.
 }
 \section{License}{
 

@@ -49,8 +49,14 @@
 #' sputnik_1$orbit$canonical_values$period_min
 #'
 #' # Useful with recursive mapping:
-#' # list_nleaf(sputnik_1)
-#' # list_imap(sputnik_1, \(x, path) paste(path, collapse = "."), .name = "path")
+#' list_nleaf(sputnik_1)
+#'
+#' leaf_paths <- list_imap(
+#'   sputnik_1,
+#'   \(value, path) paste(path, collapse = "."),
+#'   .name = "path"
+#' )
+#' leaf_paths$identity$names$common
 #'
 #' @keywords datasets
 "sputnik_1"

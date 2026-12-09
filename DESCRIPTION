@@ -1,11 +1,12 @@
 Package: lstrrr
-Title: Functional Tools for Working with Complex and Deeply Nested 'R' Lists
+Title: Functional Programming with Complex and Deeply Nested 'R' Lists
 Version: 0.1.2
 Authors@R: c(
     person("Yuxi", "Yang", , "15364051195@163.com", role = c("aut", "cre")))
-Description: Provides a suite of functional programming tools for working
-    with deeply nested R lists. Includes core accessors to read, write, and
-    query nested structures by path.
+Description: Provides functional programming utilities for working with
+    deeply nested R lists, including recursive mapping and walking,
+    conditional modification, path-based accessors, and structure
+    visualization.
 License: MIT + file LICENSE
 URL: https://github.com/Exceret/lstrrr, https://exceret.github.io/lstrrr/
 BugReports: https://github.com/Exceret/lstrrr/issues

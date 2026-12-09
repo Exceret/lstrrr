@@ -50,6 +50,16 @@ list_find <- function(.x, .p) {
 #' @inheritParams list_map
 #' @param .sep Separator used to join path names.
 #'
+#' @return
+#' A base `list` (class `"list"`) with one element per leaf of `.x`, in
+#' traversal order. Leaves are the non-list elements of `.x`, including data
+#' frames, which are not traversed.
+#'
+#' The names of the returned list give each leaf's full path from the root of
+#' `.x`, with path components joined by `.sep`. Unnamed elements contribute
+#' their one-based positional index as the path component. An empty input list
+#' returns an empty named list.
+#'
 #' @family lstrrr-purrrlike
 #' @export
 list_flatten <- function(.x, .sep = ".") {

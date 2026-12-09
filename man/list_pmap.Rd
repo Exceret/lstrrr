@@ -22,11 +22,20 @@ or use a list to customize the progress bar (see \code{?cli::cli_progress_bar}
 and https://cli.r-lib.org/articles/progress-advanced.html#cli_progress_bar
 for details).}
 }
+\value{
+A base \code{list} (class \code{"list"}) mirroring the structure of the nested lists
+in \code{.l}. Names come from the longest list in \code{.l}. Each leaf holds the value
+returned by \code{.f} when called with the corresponding leaves of every list in
+\code{.l}, in the order of the elements of \code{.l}, plus any arguments in \code{...}.
+The returned elements may therefore have any class.
+
+If the elements of \code{.l} are leaves rather than lists, the value returned by
+\code{.f} is returned directly.
+}
 \description{
 Map over leaves of multiple nested lists
 }
 \examples{
-\donttest{
 x <- list(
   a = 1,
   b = list(
@@ -34,22 +43,8 @@ x <- list(
     y = list(i = 1, j = 2)
   )
 )
-list_pmap(list(x,x,x), function(x,y,z) (x + y) *z)
-# $a
-# [1] 2
-#
-# $b
-# $b$x
-# [1] 2
-#
-# $b$y
-# $b$y$i
-# [1] 2
-#
-# $b$y$j
-# [1] 8
+list_pmap(list(x, x, x), \(x, y, z) (x + y) * z)
 
-}
 }
 \seealso{
 Other lstrrr-purrrlike:

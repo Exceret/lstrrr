@@ -13,10 +13,10 @@
 
 <!-- badges: end -->
 
-lstrrr provides functional programming tools for working with deeply
-nested R lists — path-based access, recursive mapping/walking,
-conditional modification, and structure visualization. Motivation comes
-from [purrr](https://github.com/tidyverse/purrr)
+lstrrr provides functional programming utilities for deeply nested R
+lists — path-based access, recursive mapping/walking, conditional
+modification, and structure visualization. Motivation comes from
+[purrr](https://github.com/tidyverse/purrr)
 
 purrr can handle with R list, but it converts R list in to a vector or
 atomic, which is not what we want. lstrrr is designed to work with R

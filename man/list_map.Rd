@@ -33,7 +33,6 @@ replaced by the result of calling \code{.f} on that leaf.
 Map over leaves of a nested list
 }
 \examples{
-\donttest{
 x <- list(
   a = 1,
   b = list(
@@ -42,20 +41,7 @@ x <- list(
   )
 )
 x2 <- list_map(x, function(x) x - 2)
-# $a
-# [1] -1
-#
-# $b
-# $b$x
-# [1] -1
-#
-# $b$y
-# $b$y$i
-# [1] -1
-#
-# $b$y$j
-# [1] 0
-}
+x2
 
 }
 \seealso{

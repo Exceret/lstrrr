@@ -14,6 +14,16 @@ Data frames are not traversed and are treated as leaf values.}
 
 \item{.sep}{Separator used to join path names.}
 }
+\value{
+A base \code{list} (class \code{"list"}) with one element per leaf of \code{.x}, in
+traversal order. Leaves are the non-list elements of \code{.x}, including data
+frames, which are not traversed.
+
+The names of the returned list give each leaf's full path from the root of
+\code{.x}, with path components joined by \code{.sep}. Unnamed elements contribute
+their one-based positional index as the path component. An empty input list
+returns an empty named list.
+}
 \description{
 Flatten a nested list
 }

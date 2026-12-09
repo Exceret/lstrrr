@@ -24,7 +24,6 @@ A modified list.
 A faster version of \code{\link[utils:modifyList]{utils::modifyList()}}.
 }
 \examples{
-\donttest{
 x <- list(
   a = 1,
   b = list(
@@ -41,6 +40,5 @@ val <- list(
 )
 
 modify_list(x, val)
-}
 
 }
