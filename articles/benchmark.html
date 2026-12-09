@@ -12,7 +12,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/JetBrains_Mono-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Performance Benchmarking">
@@ -144,12 +144,12 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_map</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;    purrr_10  2.745720  2.829229  3.360819  2.868342  2.905132 44.479956   100</span></span>
-<span><span class="co">#&gt;   lstrrr_10  2.703508  2.772830  2.987530  2.805674  2.835933  6.671179   100</span></span>
-<span><span class="co">#&gt;  rrapply_10  2.739771  2.795238  3.015522  2.827682  2.857486 10.743316   100</span></span>
-<span><span class="co">#&gt;    purrr_50 13.178135 13.613931 14.723349 13.720634 17.036234 25.769550   100</span></span>
-<span><span class="co">#&gt;   lstrrr_50 13.056014 13.517267 14.207027 13.658101 13.780658 17.689222   100</span></span>
-<span><span class="co">#&gt;  rrapply_50 13.235660 13.420103 14.075056 13.582254 13.721089 17.581543   100</span></span></code></pre></div>
+<span><span class="co">#&gt;    purrr_10  3.447464  3.533281  4.198841  3.567081  3.601046 55.186544   100</span></span>
+<span><span class="co">#&gt;   lstrrr_10  3.375742  3.433269  3.728052  3.479416  3.516995  7.705139   100</span></span>
+<span><span class="co">#&gt;  rrapply_10  3.381694  3.472587  3.727595  3.513301  3.548829 12.298905   100</span></span>
+<span><span class="co">#&gt;    purrr_50 16.380263 16.706266 17.722525 16.859510 17.155549 29.625606   100</span></span>
+<span><span class="co">#&gt;   lstrrr_50 16.291493 16.556175 17.755550 16.822692 18.638931 22.971985   100</span></span>
+<span><span class="co">#&gt;  rrapply_50 16.363620 16.549463 17.455814 16.780677 16.972155 27.494040   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_map</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
@@ -180,9 +180,9 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_depth</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;    expr      min       lq       mean    median       uq        max neval</span></span>
-<span><span class="co">#&gt;   purrr 3909.004 3965.118 5351.49283 4082.6870 4289.549 114621.452   100</span></span>
-<span><span class="co">#&gt;  lstrrr    1.933    2.098    3.97929    3.7755    4.812     34.832   100</span></span></code></pre></div>
+<span><span class="co">#&gt;    expr      min       lq      mean    median       uq        max neval</span></span>
+<span><span class="co">#&gt;   purrr 4763.810 4861.627 6223.2381 5136.1290 5225.712 107355.152   100</span></span>
+<span><span class="co">#&gt;  lstrrr    2.029    2.230    5.9728    6.2045    8.147     45.466   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_depth</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -204,9 +204,9 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_assign</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;    expr    min     lq     mean  median      uq     max neval</span></span>
-<span><span class="co">#&gt;   purrr 14.882 15.623 19.23447 15.9585 16.3140 301.718   100</span></span>
-<span><span class="co">#&gt;  lstrrr  1.422  1.553  1.84203  1.6620  1.8225  15.483   100</span></span></code></pre></div>
+<span><span class="co">#&gt;    expr    min     lq     mean median      uq     max neval</span></span>
+<span><span class="co">#&gt;   purrr 18.454 18.788 23.02918 19.125 19.8660 354.572   100</span></span>
+<span><span class="co">#&gt;  lstrrr  1.807  1.887  2.28914  2.123  2.2845  17.064   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_assign</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -228,9 +228,9 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_modify</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;    expr    min     lq     mean median     uq     max neval</span></span>
-<span><span class="co">#&gt;   purrr 26.640 27.420 29.55499 27.821 28.317 157.854   100</span></span>
-<span><span class="co">#&gt;  lstrrr  1.342  1.473  1.72229  1.542  1.667  15.323   100</span></span></code></pre></div>
+<span><span class="co">#&gt;    expr    min      lq     mean  median      uq     max neval</span></span>
+<span><span class="co">#&gt;   purrr 32.376 32.9715 35.40589 33.2180 33.6795 174.161   100</span></span>
+<span><span class="co">#&gt;  lstrrr  1.685  1.7955  2.10188  1.9665  2.0485  15.548   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_modify</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -259,9 +259,9 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_modify_cond</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;     expr     min       lq       mean  median       uq      max neval</span></span>
-<span><span class="co">#&gt;  rrapply  38.547  42.0725   59.69725  47.280  50.8355 1291.344   100</span></span>
-<span><span class="co">#&gt;   lstrrr 939.974 960.8490 1029.61148 969.652 999.1315 3605.845   100</span></span></code></pre></div>
+<span><span class="co">#&gt;     expr      min        lq       mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;  rrapply   45.925   49.7345   76.50597   61.527   65.040 1706.497   100</span></span>
+<span><span class="co">#&gt;   lstrrr 1108.200 1121.1725 1191.39403 1131.532 1148.124 3972.393   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_modify_cond</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -286,10 +286,10 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_flatten</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;     expr     min       lq      mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;    purrr 867.476 907.7905 990.06757 948.6915 981.4050 3681.257   100</span></span>
-<span><span class="co">#&gt;   lstrrr  23.384  26.6095  30.43417  28.9275  32.5080   92.227   100</span></span>
-<span><span class="co">#&gt;  rrapply  26.610  28.9680  34.46916  32.7590  38.3715   70.414   100</span></span></code></pre></div>
+<span><span class="co">#&gt;     expr      min        lq       mean    median        uq      max neval</span></span>
+<span><span class="co">#&gt;    purrr 1137.028 1177.4285 1268.11047 1222.2255 1271.2265 4182.612   100</span></span>
+<span><span class="co">#&gt;   lstrrr   29.438   33.0185   40.17141   36.8245   45.6020  105.379   100</span></span>
+<span><span class="co">#&gt;  rrapply   31.096   36.5435   46.72729   42.2380   54.3965   87.437   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_flatten</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -315,8 +315,8 @@ difference of <code>lstrrr</code>.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_modify_list</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
 <span><span class="co">#&gt;    expr     min       lq      mean  median       uq      max neval</span></span>
-<span><span class="co">#&gt;   utils 598.567 611.0060 661.91578 621.291 633.2285 3358.629   100</span></span>
-<span><span class="co">#&gt;  lstrrr  12.609  13.1245  14.96505  14.116  15.0770   71.987   100</span></span></code></pre></div>
+<span><span class="co">#&gt;   utils 669.901 694.1055 737.15047 705.527 720.1500 3431.393   100</span></span>
+<span><span class="co">#&gt;  lstrrr  15.860  16.3890  18.26311  17.382  18.2235   78.543   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_modify_list</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -357,11 +357,11 @@ obvious.</p>
 <span><span class="fu">mirai</span><span class="fu">::</span><span class="fu"><a href="https://mirai.r-lib.org/reference/daemons.html" class="external-link">daemons</a></span><span class="op">(</span><span class="fl">0L</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">bench_parallel</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;             expr      min       lq     mean   median       uq       max neval</span></span>
-<span><span class="co">#&gt;  lstrrr_parallel 2.827671 2.895412 3.236835 2.934926 3.011043 10.131128   100</span></span>
-<span><span class="co">#&gt;           lstrrr 2.654225 2.705606 2.910341 2.744699 2.798494  9.726328   100</span></span>
-<span><span class="co">#&gt;            purrr 2.685892 2.753897 2.890180 2.797452 2.858327  9.838745   100</span></span>
-<span><span class="co">#&gt;   purrr_parallel 5.865044 6.211788 6.623271 6.402296 6.703972 10.599122   100</span></span></code></pre></div>
+<span><span class="co">#&gt;             expr      min       lq     mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;  lstrrr_parallel 3.469852 3.553214 3.877136 3.585665 3.644081 12.57255   100</span></span>
+<span><span class="co">#&gt;           lstrrr 3.449176 3.530843 3.735832 3.572996 3.637429 11.02942   100</span></span>
+<span><span class="co">#&gt;            purrr 3.473131 3.599486 3.861426 3.638758 3.692833 11.17163   100</span></span>
+<span><span class="co">#&gt;   purrr_parallel 6.412774 6.927583 7.357037 7.204500 7.446007 11.22879   100</span></span></code></pre></div>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">bench_parallel</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>

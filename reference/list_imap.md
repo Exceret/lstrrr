@@ -71,7 +71,6 @@ Other lstrrr-purrrlike:
 ## Examples
 
 ``` r
-# \donttest{
 x <- list(
   a = 1,
   b = list(
@@ -181,6 +180,4 @@ list_imap(x2, \(value, path) path, .name = "path")
 #> [1] "b" "c"
 #> 
 #> 
-
-# }
 ```

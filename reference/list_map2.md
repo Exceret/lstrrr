@@ -42,6 +42,17 @@ list_map2(.x, .y, .f, ..., .progress = FALSE)
   https://cli.r-lib.org/articles/progress-advanced.html#cli_progress_bar
   for details).
 
+## Value
+
+A base `list` (class `"list"`) mirroring the nested structure of `.x`.
+Names are taken from `.x`, or from `.y` when `.x` has no names. Each
+leaf holds the value returned by `.f` for the corresponding leaves of
+`.x` and `.y`, so the returned elements may have any class, including a
+data frame.
+
+If `.x` is itself a leaf rather than a list, the value returned by `.f`
+is returned directly.
+
 ## See also
 
 Other lstrrr-purrrlike:
@@ -59,7 +70,6 @@ Other lstrrr-purrrlike:
 ## Examples
 
 ``` r
-# \donttest{
 x <- list(
   a = 1,
   b = list(
@@ -67,19 +77,22 @@ x <- list(
     y = list(i = 1, j = 2)
   )
 )
-x2 <- list_map2(x, x, ~ {.x + .y})
-# $a
-# [1] 2
-#
-# $b
-# $b$x
-# [1] 2
-#
-# $b$y
-# $b$y$i
-# [1] 2
-#
-# $b$y$j
-# [1] 4
-# }
+x2 <- list_map2(x, x, ~ .x + .y)
+x2
+#> $a
+#> [1] 2
+#> 
+#> $b
+#> $b$x
+#> [1] 2
+#> 
+#> $b$y
+#> $b$y$i
+#> [1] 2
+#> 
+#> $b$y$j
+#> [1] 4
+#> 
+#> 
+#> 
 ```

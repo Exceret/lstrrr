@@ -40,7 +40,6 @@ A nested named list.
 ## Examples
 
 ``` r
-# \donttest{
 paths <- c(
   "R/list-core.R",
   "R/viz-list.R",
@@ -69,5 +68,4 @@ dir_listwise(paths)
 #> $DESCRIPTION
 #> [1] "DESCRIPTION"
 #> 
-# }
 ```

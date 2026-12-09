@@ -72,12 +72,12 @@ bench_map <- microbenchmark::microbenchmark(
 print(bench_map)
 #> Unit: milliseconds
 #>        expr       min        lq      mean    median        uq       max neval
-#>    purrr_10  2.745720  2.829229  3.360819  2.868342  2.905132 44.479956   100
-#>   lstrrr_10  2.703508  2.772830  2.987530  2.805674  2.835933  6.671179   100
-#>  rrapply_10  2.739771  2.795238  3.015522  2.827682  2.857486 10.743316   100
-#>    purrr_50 13.178135 13.613931 14.723349 13.720634 17.036234 25.769550   100
-#>   lstrrr_50 13.056014 13.517267 14.207027 13.658101 13.780658 17.689222   100
-#>  rrapply_50 13.235660 13.420103 14.075056 13.582254 13.721089 17.581543   100
+#>    purrr_10  3.447464  3.533281  4.198841  3.567081  3.601046 55.186544   100
+#>   lstrrr_10  3.375742  3.433269  3.728052  3.479416  3.516995  7.705139   100
+#>  rrapply_10  3.381694  3.472587  3.727595  3.513301  3.548829 12.298905   100
+#>    purrr_50 16.380263 16.706266 17.722525 16.859510 17.155549 29.625606   100
+#>   lstrrr_50 16.291493 16.556175 17.755550 16.822692 18.638931 22.971985   100
+#>  rrapply_50 16.363620 16.549463 17.455814 16.780677 16.972155 27.494040   100
 ```
 
 ``` r
@@ -113,9 +113,9 @@ bench_depth <- microbenchmark::microbenchmark(
 )
 print(bench_depth)
 #> Unit: microseconds
-#>    expr      min       lq       mean    median       uq        max neval
-#>   purrr 3909.004 3965.118 5351.49283 4082.6870 4289.549 114621.452   100
-#>  lstrrr    1.933    2.098    3.97929    3.7755    4.812     34.832   100
+#>    expr      min       lq      mean    median       uq        max neval
+#>   purrr 4763.810 4861.627 6223.2381 5136.1290 5225.712 107355.152   100
+#>  lstrrr    2.029    2.230    5.9728    6.2045    8.147     45.466   100
 ```
 
 ``` r
@@ -142,9 +142,9 @@ bench_assign <- microbenchmark::microbenchmark(
 )
 print(bench_assign)
 #> Unit: microseconds
-#>    expr    min     lq     mean  median      uq     max neval
-#>   purrr 14.882 15.623 19.23447 15.9585 16.3140 301.718   100
-#>  lstrrr  1.422  1.553  1.84203  1.6620  1.8225  15.483   100
+#>    expr    min     lq     mean median      uq     max neval
+#>   purrr 18.454 18.788 23.02918 19.125 19.8660 354.572   100
+#>  lstrrr  1.807  1.887  2.28914  2.123  2.2845  17.064   100
 ```
 
 ``` r
@@ -171,9 +171,9 @@ bench_modify <- microbenchmark::microbenchmark(
 )
 print(bench_modify)
 #> Unit: microseconds
-#>    expr    min     lq     mean median     uq     max neval
-#>   purrr 26.640 27.420 29.55499 27.821 28.317 157.854   100
-#>  lstrrr  1.342  1.473  1.72229  1.542  1.667  15.323   100
+#>    expr    min      lq     mean  median      uq     max neval
+#>   purrr 32.376 32.9715 35.40589 33.2180 33.6795 174.161   100
+#>  lstrrr  1.685  1.7955  2.10188  1.9665  2.0485  15.548   100
 ```
 
 ``` r
@@ -207,9 +207,9 @@ bench_modify_cond <- microbenchmark::microbenchmark(
 )
 print(bench_modify_cond)
 #> Unit: microseconds
-#>     expr     min       lq       mean  median       uq      max neval
-#>  rrapply  38.547  42.0725   59.69725  47.280  50.8355 1291.344   100
-#>   lstrrr 939.974 960.8490 1029.61148 969.652 999.1315 3605.845   100
+#>     expr      min        lq       mean   median       uq      max neval
+#>  rrapply   45.925   49.7345   76.50597   61.527   65.040 1706.497   100
+#>   lstrrr 1108.200 1121.1725 1191.39403 1131.532 1148.124 3972.393   100
 ```
 
 ``` r
@@ -239,10 +239,10 @@ bench_flatten <- microbenchmark::microbenchmark(
 )
 print(bench_flatten)
 #> Unit: microseconds
-#>     expr     min       lq      mean   median       uq      max neval
-#>    purrr 867.476 907.7905 990.06757 948.6915 981.4050 3681.257   100
-#>   lstrrr  23.384  26.6095  30.43417  28.9275  32.5080   92.227   100
-#>  rrapply  26.610  28.9680  34.46916  32.7590  38.3715   70.414   100
+#>     expr      min        lq       mean    median        uq      max neval
+#>    purrr 1137.028 1177.4285 1268.11047 1222.2255 1271.2265 4182.612   100
+#>   lstrrr   29.438   33.0185   40.17141   36.8245   45.6020  105.379   100
+#>  rrapply   31.096   36.5435   46.72729   42.2380   54.3965   87.437   100
 ```
 
 ``` r
@@ -273,8 +273,8 @@ bench_modify_list <- microbenchmark::microbenchmark(
 print(bench_modify_list)
 #> Unit: microseconds
 #>    expr     min       lq      mean  median       uq      max neval
-#>   utils 598.567 611.0060 661.91578 621.291 633.2285 3358.629   100
-#>  lstrrr  12.609  13.1245  14.96505  14.116  15.0770   71.987   100
+#>   utils 669.901 694.1055 737.15047 705.527 720.1500 3431.393   100
+#>  lstrrr  15.860  16.3890  18.26311  17.382  18.2235   78.543   100
 ```
 
 ``` r
@@ -321,11 +321,11 @@ bench_parallel <- microbenchmark::microbenchmark(
 mirai::daemons(0L)
 print(bench_parallel)
 #> Unit: milliseconds
-#>             expr      min       lq     mean   median       uq       max neval
-#>  lstrrr_parallel 2.827671 2.895412 3.236835 2.934926 3.011043 10.131128   100
-#>           lstrrr 2.654225 2.705606 2.910341 2.744699 2.798494  9.726328   100
-#>            purrr 2.685892 2.753897 2.890180 2.797452 2.858327  9.838745   100
-#>   purrr_parallel 5.865044 6.211788 6.623271 6.402296 6.703972 10.599122   100
+#>             expr      min       lq     mean   median       uq      max neval
+#>  lstrrr_parallel 3.469852 3.553214 3.877136 3.585665 3.644081 12.57255   100
+#>           lstrrr 3.449176 3.530843 3.735832 3.572996 3.637429 11.02942   100
+#>            purrr 3.473131 3.599486 3.861426 3.638758 3.692833 11.17163   100
+#>   purrr_parallel 6.412774 6.927583 7.357037 7.204500 7.446007 11.22879   100
 ```
 
 ``` r

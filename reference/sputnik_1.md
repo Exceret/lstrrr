@@ -78,6 +78,14 @@ sputnik_1$orbit$canonical_values$period_min
 #> [1] 96.2
 
 # Useful with recursive mapping:
-# list_nleaf(sputnik_1)
-# list_imap(sputnik_1, \(x, path) paste(path, collapse = "."), .name = "path")
+list_nleaf(sputnik_1)
+#> [1] 104
+
+leaf_paths <- list_imap(
+  sputnik_1,
+  \(value, path) paste(path, collapse = "."),
+  .name = "path"
+)
+leaf_paths$identity$names$common
+#> [1] "identity.names.common"
 ```

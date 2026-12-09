@@ -91,7 +91,7 @@ Other lstrrr-visualization:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 x <- list(
   a = 1,
   b = list(
@@ -104,11 +104,14 @@ x <- list(
 # Visualize the full structure
 viz_list(x)
 
+
 # Show full paths in node labels
 viz_list(x, show_path = TRUE)
 
+
 # Limit the displayed depth
 viz_list(x, max_depth = 1)
+
 
 # Customize appearance
 viz_list(
@@ -118,7 +121,9 @@ viz_list(
   line_width = 1
 )
 
+
 # Flip coordinates for horizontal layout
 viz_list(x, flip = TRUE)
-} # }
+
+# }
 ```

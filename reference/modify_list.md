@@ -34,7 +34,6 @@ A modified list.
 ## Examples
 
 ``` r
-# \donttest{
 x <- list(
   a = 1,
   b = list(
@@ -73,5 +72,4 @@ modify_list(x, val)
 #> $c
 #> [1] 3
 #> 
-# }
 ```
